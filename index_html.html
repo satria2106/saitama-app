@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Saitama Project 2 Tahun</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#0F172A',
+            slatecard: '#1E293B',
+            emeraldaccent: '#10B981',
+            amberhi: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom Scrollbar & Tap Polish for Mobile PWA Feel */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth SVG Progress Ring */
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.35s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-[#0F172A] dark:text-slate-100 transition-colors duration-200 selection:bg-emerald-500/30">
+
+  <!-- Main Mobile Container -->
+  <div id="app" class="max-w-md mx-auto min-h-screen pb-24 relative flex flex-col">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-extrabold text-sm">
+          SP
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold tracking-tight leading-tight">Saitama Project</h1>
+          <p id="headerSyncStatus" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Memuat data...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- Theme Toggle -->
+        <button id="btnThemeToggle" aria-label="Ganti Tema" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <!-- Settings Button -->
+        <button id="btnOpenSettings" aria-label="Pengaturan" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content Area -->
+    <main class="flex-1 px-4 pt-4 space-y-4">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: HARI INI (DAILY DASHBOARD & TRACKER)               -->
+      <!-- ========================================================= -->
+      <section id="tab-hari-ini" class="space-y-4">
+        <!-- Date Selector & Program Header Card -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+          <!-- Date Navigation Row -->
+          <div class="flex items-center justify-between mb-3">
+            <button id="btnPrevDay" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition" aria-label="Hari Sebelumnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="text-center">
+              <div id="displayDateText" class="text-sm font-bold text-slate-900 dark:text-white">Jumat, 18 Desember 2026</div>
+              <div class="flex items-center justify-center gap-2 mt-0.5">
+                <span id="displayDayNumber" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Hari ke-3 / 731</span>
+                <button id="btnJumpToday" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold">Ke Hari Ini</button>
+              </div>
+            </div>
+            <button id="btnNextDay" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition" aria-label="Hari Berikutnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Badges & Progress Ring -->
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap gap-1.5">
+                <span id="badgeFase" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Fase 1</span>
+                <span id="badgeTempo" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">Easy Pace</span>
+              </div>
+              <p id="phaseSummaryText" class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Target: 40 rep • Lari 3 km • Plank 3×30 dtk</p>
+            </div>
+
+            <!-- Circular Progress -->
+            <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+              <svg class="w-14 h-14" viewBox="0 0 56 56">
+                <circle class="text-slate-200 dark:text-slate-700" stroke-width="5" stroke="currentColor" fill="transparent" r="23" cx="28" cy="28"/>
+                <circle id="dailyProgressRing" class="text-emerald-500 progress-ring__circle" stroke-width="5" stroke-linecap="round" stroke="currentColor" fill="transparent" r="23" cx="28" cy="28" stroke-dasharray="144.51" stroke-dashoffset="144.51"/>
+              </svg>
+              <span id="dailyProgressPct" class="absolute text-xs font-extrabold">0%</span>
+            </div>
+          </div>
+
+          <!-- Mode Pemulihan / Sakit Toggle -->
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🩹</span>
+              <div>
+                <div class="text-xs font-bold">Mode Pemulihan / Sakit</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400">Aktifkan jika demam atau nyeri sendi tajam</div>
+              </div>
+            </div>
+            <button id="btnToggleRecovery" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 items-center rounded-full bg-slate-300 dark:bg-slate-700 transition-colors">
+              <span id="recoveryToggleKnob" class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+            </button>
+          </div>
+          <div id="recoveryBanner" class="hidden mt-2.5 p-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-xs leading-relaxed">
+            <strong>Mode Pemulihan Aktif:</strong> Hari ini fokus jalan kaki santai, peregangan ringan, hidrasi, dan istirahat cukup. Streak tetap terjaga aman tanpa memaksakan sendi!
+          </div>
+        </div>
+
+        <!-- Hydration Quick Tracker -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">💧</span>
+              <h2 class="text-sm font-bold">Hidrasi Pagi (Target 500 ml)</h2>
+            </div>
+            <span id="hydrationStatusText" class="text-xs font-bold text-sky-500">0 / 500 ml</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btnWater1" class="p-3 rounded-xl border text-left transition active:scale-95 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700">
+              <div>
+                <div class="text-xs font-bold">04.00 WIB</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">250–300 ml</div>
+              </div>
+              <span id="water1Check" class="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-[10px]"></span>
+            </button>
+            <button id="btnWater2" class="p-3 rounded-xl border text-left transition active:scale-95 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700">
+              <div>
+                <div class="text-xs font-bold">05.00 WIB</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">200–250 ml</div>
+              </div>
+              <span id="water2Check" class="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-[10px]"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Rep & Workout Tracker Cards -->
+        <div class="space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Target Latihan Saitama</h2>
+
+          <!-- Push-up Card -->
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="font-bold text-sm flex items-center gap-1.5"><span>💪</span> Push-up</div>
+              <div class="text-sm font-extrabold"><span id="valPushup" class="text-emerald-500">0</span> <span class="text-slate-400 font-normal">/ <span id="tgtPushup">40</span></span></div>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div id="barPushup" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button data-rep="pushup" data-delta="-1" class="rep-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-95 transition">-1</button>
+              <button data-rep="pushup" data-delta="5" class="rep-btn py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold active:scale-95 transition">+5</button>
+              <button data-rep="pushup" data-delta="10" class="rep-btn py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold active:scale-95 transition">+10</button>
+              <button data-rep="pushup" data-delta="session" class="rep-btn py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold active:scale-95 transition shadow-sm">+Sesi</button>
+            </div>
+          </div>
+
+          <!-- Sit-up Card -->
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="flex items-center justify-between mb-1">
+              <div class="font-bold text-sm flex items-center gap-1.5"><span>🔥</span> Sit-up</div>
+              <div class="text-sm font-extrabold"><span id="valSitup" class="text-emerald-500">0</span> <span class="text-slate-400 font-normal">/ <span id="tgtSitup">40</span></span></div>
+            </div>
+            <p class="text-[11px] text-amber-600 dark:text-amber-400/90 mb-2">💡 Pinggang tegang? Ganti 50% dengan crunch/dead bug.</p>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div id="barSitup" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button data-rep="situp" data-delta="-1" class="rep-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-95 transition">-1</button>
+              <button data-rep="situp" data-delta="5" class="rep-btn py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold active:scale-95 transition">+5</button>
+              <button data-rep="situp" data-delta="10" class="rep-btn py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold active:scale-95 transition">+10</button>
+              <button data-rep="situp" data-delta="session" class="rep-btn py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold active:scale-95 transition shadow-sm">+Sesi</button>
+            </div>
+          </div>
+
+          <!-- Squat Card -->
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="font-bold text-sm flex items-center gap-1.5"><span>🦵</span> Squat</div>
+              <div class="text-sm font-extrabold"><span id="valSquat" class="text-emerald-500">0</span> <span class="text-slate-400 font-normal">/ <span id="tgtSquat">40</span></span></div>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div id="barSquat" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button data-rep="squat" data-delta="-1" class="rep-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-95 transition">-1</button>
+              <button data-rep="squat" data-delta="5" class="rep-btn py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold active:scale-95 transition">+5</button>
+              <button data-rep="squat" data-delta="10" class="rep-btn py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold active:scale-95 transition">+10</button>
+              <button data-rep="squat" data-delta="session" class="rep-btn py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold active:scale-95 transition shadow-sm">+Sesi</button>
+            </div>
+          </div>
+
+          <!-- Jogging Pagi Card -->
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="flex items-center justify-between mb-1">
+              <div class="font-bold text-sm flex items-center gap-1.5"><span>🏃‍♂️</span> Jogging Pagi</div>
+              <span id="runTempoHint" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">Easy Pace</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div id="barRun" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <input id="inputRunKm" type="number" step="0.1" min="0" max="50" placeholder="0.0" class="w-full pl-3 pr-10 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">km</span>
+              </div>
+              <button id="btnRunComplete" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold active:scale-95 transition shrink-0 shadow-sm">
+                Tuntas 3 km
+              </button>
+            </div>
+          </div>
+
+          <!-- Plank Sets & Kalistenik Tambahan Grid -->
+          <div class="grid grid-cols-1 gap-3">
+            <!-- Plank Card -->
+            <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+              <div class="flex items-center justify-between mb-2.5">
+                <div>
+                  <div class="font-bold text-sm flex items-center gap-1.5"><span>⏱️</span> <span id="plankTypeTitle">Forearm Plank</span></div>
+                  <div id="plankTargetSub" class="text-[11px] text-slate-500 dark:text-slate-400">Target: 3 set × 30 detik</div>
+                </div>
+                <button id="btnJumpPlankTimer" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Buka Timer</button>
+              </div>
+              <div id="plankSetsContainer" class="grid grid-cols-3 gap-2">
+                <!-- Dynamically rendered Set 1, Set 2, Set 3 -->
+              </div>
+            </div>
+
+            <!-- Kalistenik Tambahan Card -->
+            <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 flex items-center justify-between gap-3">
+              <div class="flex-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Kalistenik Tambahan</div>
+                <div id="calisthenicsTitle" class="font-bold text-sm mt-0.5">Inverted Row / Pull-up</div>
+                <div id="calisthenicsSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">2 set × 8–12 rep</div>
+              </div>
+              <button id="btnToggleCalisthenics" class="px-4 py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 shrink-0">
+                Belum
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Daily Routine Checklist (04.00 - 21.30 WIB) -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold flex items-center gap-1.5"><span>📋</span> Rutinitas Harian (04.00 – 21.30)</h2>
+            <span id="routineCountBadge" class="text-xs font-bold text-emerald-500">0/13</span>
+          </div>
+          <div id="routineListContainer" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: TIMER (MOBILITAS 10 MENIT & PLANK)                 -->
+      <!-- ========================================================= -->
+      <section id="tab-timer" class="hidden space-y-4">
+        <!-- Mode Switcher Pills -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-200 dark:bg-slate-800 rounded-2xl">
+          <button id="btnTimerModeMobilitas" class="py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-[#1E293B] text-emerald-600 dark:text-emerald-400 shadow-sm">
+            Mobilitas 10 Menit
+          </button>
+          <button id="btnTimerModePlank" class="py-2.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-400">
+            Plank &amp; Istirahat
+          </button>
+        </div>
+
+        <!-- Audio Mute Bar -->
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700/60">
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Panduan Suara Lembut (Beep)</span>
+          <button id="btnToggleMute" class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            🔊 Aktif
+          </button>
+        </div>
+
+        <!-- MODE A: MOBILITAS PAGI 10 MENIT -->
+        <div id="panelTimerMobilitas" class="space-y-4">
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700/60 text-center">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
+              <span id="mobStepCounter" class="font-bold">Langkah 1 / 20</span>
+              <span id="mobPhaseBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold">Gerakan</span>
+            </div>
+
+            <h3 id="mobCurrentTitle" class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug min-h-[2.5rem] flex items-center justify-center">
+              1. Kneeling Rock-Back
+            </h3>
+            <p id="mobCurrentCue" class="text-xs text-slate-500 dark:text-slate-400 mt-1 min-h-[2.5rem]">
+              Posisi merangkak, dorong pinggul perlahan ke arah tumit lalu kembali ke depan.
+            </p>
+
+            <!-- Big Circular Countdown -->
+            <div class="relative w-44 h-44 mx-auto my-5 flex items-center justify-center">
+              <svg class="w-44 h-44" viewBox="0 0 160 160">
+                <circle class="text-slate-200 dark:text-slate-800" stroke-width="10" stroke="currentColor" fill="transparent" r="70" cx="80" cy="80"/>
+                <circle id="mobRing" class="text-emerald-500 progress-ring__circle" stroke-width="10" stroke-linecap="round" stroke="currentColor" fill="transparent" r="70" cx="80" cy="80" stroke-dasharray="439.82" stroke-dashoffset="0"/>
+              </svg>
+              <div class="absolute flex flex-col items-center">
+                <span id="mobTimeDisplay" class="text-5xl font-extrabold tracking-tight tabular-nums">30</span>
+                <span class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mt-1">detik</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center justify-center gap-3">
+              <button id="btnMobPrev" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 active:scale-95 transition" aria-label="Sebelumnya">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button id="btnMobPlayPause" class="px-8 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/25 active:scale-95 transition">
+                Mulai
+              </button>
+              <button id="btnMobNext" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 active:scale-95 transition" aria-label="Berikutnya">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <button id="btnMobReset" class="mt-3 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Reset ke Awal</button>
+          </div>
+
+          <!-- Sequence Preview List -->
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Urutan 12 Gerakan Mobilitas</h4>
+            <div id="mobSequenceList" class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B: TIMER PLANK & ISTIRAHAT -->
+        <div id="panelTimerPlank" class="hidden space-y-4">
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700/60 text-center">
+            <h3 class="text-base font-extrabold">Timer Plank &amp; Istirahat</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih durasi preset di bawah lalu tekan Mulai</p>
+
+            <!-- Preset Chips -->
+            <div class="grid grid-cols-3 gap-2 mt-4">
+              <button data-preset="30" class="plank-preset-btn py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">30 dtk</button>
+              <button data-preset="35" class="plank-preset-btn py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">35 dtk</button>
+              <button data-preset="45" class="plank-preset-btn py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">45 dtk</button>
+              <button data-preset="50" class="plank-preset-btn py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">50 dtk</button>
+              <button data-preset="60" class="plank-preset-btn py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">60 dtk</button>
+              <button data-preset="90" class="plank-preset-btn py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">90 dtk</button>
+            </div>
+
+            <!-- Big Circular Countdown -->
+            <div class="relative w-44 h-44 mx-auto my-5 flex items-center justify-center">
+              <svg class="w-44 h-44" viewBox="0 0 160 160">
+                <circle class="text-slate-200 dark:text-slate-800" stroke-width="10" stroke="currentColor" fill="transparent" r="70" cx="80" cy="80"/>
+                <circle id="plankRing" class="text-amber-500 progress-ring__circle" stroke-width="10" stroke-linecap="round" stroke="currentColor" fill="transparent" r="70" cx="80" cy="80" stroke-dasharray="439.82" stroke-dashoffset="0"/>
+              </svg>
+              <div class="absolute flex flex-col items-center">
+                <span id="plankTimeDisplay" class="text-5xl font-extrabold tracking-tight tabular-nums">30</span>
+                <span class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mt-1">detik</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center justify-center gap-3">
+              <button id="btnPlankPlayPause" class="px-8 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 active:scale-95 transition">
+                Mulai
+              </button>
+              <button id="btnPlankReset" class="px-5 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-sm active:scale-95 transition">
+                Reset
+              </button>
+            </div>
+
+            <!-- Log Plank Set Shortcut -->
+            <button id="btnLogPlankSet" class="mt-4 w-full py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-extrabold active:scale-95 transition">
+              ✅ Catat 1 Set Plank Selesai ke Hari Ini
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: EVALUASI & COACH GEMINI SYNC                       -->
+      <!-- ========================================================= -->
+      <section id="tab-evaluasi" class="hidden space-y-4">
+        <!-- Prominent Coach Gemini Sync Card -->
+        <div class="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-4 text-white shadow-lg shadow-emerald-900/30">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5"><span>🤖</span> Laporan untuk Coach Gemini</h2>
+            <span id="evalDateLabel" class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full font-semibold">18 Des 2026</span>
+          </div>
+          <p class="text-xs text-emerald-50/90 leading-relaxed mb-3">
+            Salin ringkasan latihan, tidur, kondisi sendi, dan catatanmu dalam 1 ketukan, lalu tempel langsung ke chat Gemini untuk evaluasi.
+          </p>
+          <pre id="geminiReportPreview" class="text-[11px] font-mono bg-slate-950/40 rounded-xl p-2.5 max-h-32 overflow-y-auto whitespace-pre-wrap text-emerald-50 mb-3 border border-white/10"></pre>
+          <div class="grid grid-cols-1 gap-2">
+            <button id="btnCopyTodayReport" class="w-full py-2.5 rounded-xl bg-white text-emerald-800 font-extrabold text-xs shadow active:scale-95 transition">
+              📋 Salin Laporan Hari Ini
+            </button>
+            <button id="btnCopy7DayReport" class="w-full py-2 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/60 text-emerald-50 border border-white/20 font-bold text-xs active:scale-95 transition">
+              📊 Salin Ringkasan 7 Hari Terakhir
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Evaluation Form -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 space-y-4">
+          <h2 class="text-sm font-bold">Catatan Evaluasi Harian</h2>
+
+          <!-- Sleep & Wake Time -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Jam Tidur Malam</label>
+              <input id="evalSleepTime" type="time" value="21:15" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <div id="sleepBadge" class="mt-1 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">On Track ≤21.30</div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Jam Bangun</label>
+              <input id="evalWakeTime" type="time" value="04:00" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <!-- Energy Level -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Tingkat Energi (1–5)</label>
+            <div id="energySelector" class="grid grid-cols-5 gap-1.5">
+              <button data-energy="1" class="energy-btn py-2 rounded-xl border text-center text-xs font-bold transition">😫<div class="text-[10px]">1</div></button>
+              <button data-energy="2" class="energy-btn py-2 rounded-xl border text-center text-xs font-bold transition">😕<div class="text-[10px]">2</div></button>
+              <button data-energy="3" class="energy-btn py-2 rounded-xl border text-center text-xs font-bold transition">🙂<div class="text-[10px]">3</div></button>
+              <button data-energy="4" class="energy-btn py-2 rounded-xl border text-center text-xs font-bold transition">💪<div class="text-[10px]">4</div></button>
+              <button data-energy="5" class="energy-btn py-2 rounded-xl border text-center text-xs font-bold transition">🔥<div class="text-[10px]">5</div></button>
+            </div>
+          </div>
+
+          <!-- Joint & Muscle Condition Chips -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Kondisi Sendi &amp; Otot</label>
+            <div id="jointChipsContainer" class="flex flex-wrap gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Protein Breakfast Input -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Sarapan / Asupan Protein</label>
+            <input id="evalProtein" type="text" placeholder="Contoh: 3 telur rebus, tempe, dada ayam..." class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <!-- Notes Textarea -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Catatan Evaluasi Pagi &amp; Kendala Hari Ini</label>
+            <textarea id="evalNotes" rows="3" placeholder="Tulis kendala, rasa napas saat lari, atau perbaikan untuk besok..." class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <button id="btnSaveEval" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition">
+            Simpan Evaluasi
+          </button>
+        </div>
+
+        <!-- Export & Google Sheets Webhook -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Export &amp; Sinkronisasi</h3>
+          <button id="btnExportCsv" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold active:scale-95 transition">
+            📥 Export CSV (Excel / Google Sheets)
+          </button>
+          <details class="text-xs">
+            <summary class="cursor-pointer font-semibold text-slate-500 dark:text-slate-400 py-1">Opsional: Google Apps Script Webhook URL</summary>
+            <div class="mt-2 space-y-2">
+              <input id="inputWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+              <div class="flex gap-2">
+                <button id="btnSaveWebhook" class="flex-1 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold text-xs">Simpan URL</button>
+                <button id="btnPushWebhook" class="flex-1 py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-xs">Kirim Hari Ini</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Saved Evaluations History -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Riwayat Evaluasi Tersimpan</h3>
+          <div id="evalHistoryList" class="space-y-2">
+            <p class="text-xs text-slate-400 italic">Belum ada evaluasi tersimpan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: PROGRES (STATS, STREAK, SHOE MILEAGE & ROADMAP)    -->
+      <!-- ========================================================= -->
+      <section id="tab-progres" class="hidden space-y-4">
+        <!-- Top KPI Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Streak Aktif</div>
+            <div class="text-2xl font-extrabold text-amber-500 mt-1"><span id="kpiStreak">0</span> <span class="text-xs font-bold text-slate-400">hari</span></div>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Hari Selesai</div>
+            <div class="text-2xl font-extrabold text-emerald-500 mt-1"><span id="kpiDaysDone">0</span> <span class="text-xs font-bold text-slate-400">/ 731</span></div>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Lari</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1"><span id="kpiTotalKm">0.0</span> <span class="text-xs font-bold text-slate-400">km</span></div>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Repetisi</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1"><span id="kpiTotalReps">0</span></div>
+          </div>
+        </div>
+
+        <!-- Shoe Mileage Tracker -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>👟</span> Umur Sepatu Lari</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Pasangan ke-<span id="shoePairNum" class="font-bold text-emerald-500">1</span> • Batas ideal 650 km</p>
+            </div>
+            <button id="btnNewShoe" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-bold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition">
+              + Ganti Sepatu
+            </button>
+          </div>
+          <div class="flex items-end justify-between text-xs font-bold mb-1.5">
+            <span id="shoeKmText">0.0 / 650 km</span>
+            <span id="shoePctText" class="text-emerald-500">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="shoeProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Visual Status Calendar Grid (Last 28 Days) -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Kalender 28 Hari Terakhir</h3>
+            <span class="text-[10px] text-slate-400">Ketuk tanggal untuk buka</span>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+          <div class="flex flex-wrap items-center gap-3 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 text-[10px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Selesai</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Sebagian</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span> Pemulihan</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300 dark:bg-slate-700"></span> Belum</span>
+          </div>
+        </div>
+
+        <!-- 5-Phase 2-Year Roadmap Card -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Roadmap 2 Tahun (5 Fase)</h3>
+            <span id="daysRemainingBadge" class="text-[11px] font-bold text-amber-500">Sisa 728 hari</span>
+          </div>
+          <div id="roadmapList" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-md mx-auto grid grid-cols-4 h-16">
+        <button data-tab="hari-ini" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-500 font-bold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="text-[11px]">Hari Ini</span>
+        </button>
+        <button data-tab="timer" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+          <span class="text-[11px]">Timer</span>
+        </button>
+        <button data-tab="evaluasi" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="text-[11px]">Evaluasi</span>
+        </button>
+        <button data-tab="progres" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="text-[11px]">Progres</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modalSettings" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#1E293B] rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Pengaturan Program</h3>
+        <button id="btnCloseSettings" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Tanggal Mulai Program</label>
+        <input id="inputStartDate" type="date" value="2026-12-16" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+        <p class="text-[11px] text-slate-400 mt-1">Default: 16 Desember 2026 (Target 731 hari hingga 15 Des 2028).</p>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button id="btnCancelSettings" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
+        <button id="btnSaveSettings" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (New Shoe Pair) -->
+  <div id="modalNewShoe" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#1E293B] rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <h3 class="text-base font-extrabold">Ganti Pasangan Sepatu Lari?</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Menandai sepatu baru akan mereset penghitung jarak sepatu saat ini ke 0 km dan menaikkan nomor pasangan sepatu. Total jarak lari 2 tahunmu tetap tersimpan utuh.
+      </p>
+      <div class="flex gap-2">
+        <button id="btnCancelNewShoe" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
+        <button id="btnConfirmNewShoe" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">Ya, Sepatu Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white text-xs font-bold shadow-xl transition-all">
+    Tersimpan!
+  </div>
+
+  <!-- Application Logic + Firebase Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONSTANTS & PROGRAM DATA
+    // =========================================================================
+    const DEFAULT_START_DATE = "2026-12-16";
+    const PROGRAM_END_DATE = "2028-12-15";
+    const TOTAL_PROGRAM_DAYS = 731;
+    const SHOE_LIMIT_KM = 650;
+
+    const PHASES = [
+      { id: 1, name: "Fase 1: Fondasi", start: "2026-12-16", end: "2026-12-22", runKm: 3, reps: 40, split: [16, 12, 12], plankSec: 30, caliSets: "2 set × 8–12 rep" },
+      { id: 2, name: "Fase 2: Adaptasi", start: "2026-12-23", end: "2026-12-31", runKm: 4, reps: 50, split: [20, 15, 15], plankSec: 35, caliSets: "2–3 set × 10–12 rep" },
+      { id: 3, name: "Fase 3: Progresi 1", start: "2027-01-01", end: "2027-01-15", runKm: 6, reps: 65, split: [25, 20, 20], plankSec: 45, caliSets: "3 set × 10–15 rep" },
+      { id: 4, name: "Fase 4: Progresi 2", start: "2027-01-16", end: "2027-01-31", runKm: 8, reps: 80, split: [30, 25, 25], plankSec: 50, caliSets: "3 set × 12–15 rep" },
+      { id: 5, name: "Fase 5: Volume Penuh", start: "2027-02-01", end: "2028-12-15", runKm: 10, reps: 100, split: [40, 30, 30], plankSec: 60, caliSets: "3 set × 12–15 rep" }
+    ];
+
+    // 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
+    const WEEKLY_ROTATION = {
+      1: { day: "Senin", tempo: "Easy Pace", plankName: "Forearm Plank", plankSets: 3, plankCustomSec: null, cali: "Inverted Row / Pull-up" },
+      2: { day: "Selasa", tempo: "Easy Pace", plankName: "Side Plank (Kiri & Kanan)", plankSets: 3, plankCustomSec: null, cali: "Glute Bridge" },
+      3: { day: "Rabu", tempo: "Tempo / Fartlek", plankName: "Forearm Plank", plankSets: 3, plankCustomSec: null, cali: "Inverted Row / Pull-up" },
+      4: { day: "Kamis", tempo: "Recovery Jog", plankName: "Superman Hold", plankSets: 3, plankCustomSec: 30, cali: "Lying Leg Raises" },
+      5: { day: "Jumat", tempo: "Easy Pace", plankName: "Forearm Plank", plankSets: 3, plankCustomSec: null, cali: "Inverted Row / Pull-up" },
+      6: { day: "Sabtu", tempo: "Steady Pace", plankName: "Hollow Body Hold", plankSets: 3, plankCustomSec: 40, cali: "Bench Dips / Pike Push-up" },
+      0: { day: "Minggu", tempo: "Active Recovery", plankName: "Forearm Plank", plankSets: 2, plankCustomSec: null, cali: "Peregangan Penuh 15 Menit" }
+    };
+
+    const ROUTINE_ITEMS = [
+      { id: "r01", time: "04.00", label: "Bangun (tanpa chat/medsos) + Air 250–300 ml" },
+      { id: "r02", time: "04.05", label: "Mobilitas 10 Menit (12 gerakan)", action: "openMobTimer" },
+      { id: "r03", time: "04.15", label: "Wudhu & Persiapan Masjid" },
+      { id: "r04", time: "04.30", label: "Subuhan di Masjid + Dzikir/Doa" },
+      { id: "r05", time: "05.00", label: "Air 200–250 ml + Pemanasan Dinamis" },
+      { id: "r06", time: "05.05", label: "Saitama Pagi (40% Rep + Plank Set 1)" },
+      { id: "r07", time: "05.25", label: "Jogging Pagi" },
+      { id: "r08", time: "05.55", label: "Pendinginan + Cahaya Matahari Pagi" },
+      { id: "r09", time: "06.05", label: "Mandi Pagi (1x)" },
+      { id: "r10", time: "06.20", label: "Sarapan Tinggi Protein", hasBreakfastTips: true },
+      { id: "r11", time: "12.30", label: "Saitama Siang (30% Rep + Kalistenik Tambahan)" },
+      { id: "r12", time: "16.30", label: "Saitama Sore (30% Rep + Plank Set 2 & 3)" },
+      { id: "r13", time: "21.00–21.30", label: "Tidur Malam (Target ≥ 6,5 jam)" }
+    ];
+
+    const JOINT_OPTIONS = [
+      "Aman/Segar",
+      "Pegal Otot Wajar",
+      "Lutut Terasa",
+      "Tulang Kering/Shin",
+      "Pinggang Bawah Tegang",
+      "Bahu/Pergelangan Kaku"
+    ];
+
+    const MOBILITY_STEPS = [
+      { title: "1. Kneeling Rock-Back", sec: 30, cue: "Posisi merangkak, dorong pinggul perlahan ke tumit lalu kembali ke depan." },
+      { title: "2. Thread the Needle (Kanan)", sec: 30, cue: "Selipkan lengan kanan ke bawah ketiak kiri lalu putar dada ke atas." },
+      { title: "2. Thread the Needle (Kiri)", sec: 30, cue: "Ganti sisi: selipkan lengan kiri ke bawah ketiak kanan lalu putar dada." },
+      { title: "3. Child's Pose + Lateral Bend (Kanan)", sec: 30, cue: "Duduk di tumit, julurkan kedua tangan jauh ke arah kanan untuk regangkan sisi kiri." },
+      { title: "3. Child's Pose + Lateral Bend (Kiri)", sec: 30, cue: "Ganti sisi: geser kedua tangan ke arah kiri, napas panjang dan rileks." },
+      { title: "4. Butterfly Stretch + Twist (Kanan)", sec: 30, cue: "Duduk telapak kaki bertemu, putar dada perlahan ke kanan dengan punggung tegak." },
+      { title: "4. Butterfly Stretch + Twist (Kiri)", sec: 30, cue: "Ganti sisi: putar dada perlahan ke kiri sambil menjaga bahu tetap rileks." },
+      { title: "5. 90/90 Shin Box Flow (Kanan)", sec: 30, cue: "Duduk kaki 90/90 menghadap kanan, condongkan dada lurus ke depan." },
+      { title: "5. 90/90 Shin Box Flow (Kiri)", sec: 30, cue: "Pindah ke sisi kiri, jaga punggung lurus dan rasakan regangan pinggul luar." },
+      { title: "6. Foot/Toe Stretch → Downward Dog", sec: 30, cue: "Dorong pinggul tinggi membentuk V terbalik, kayuh tumit bergantian." },
+      { title: "7. Rear-Foot Elevated Hip Stretch (Kanan)", sec: 30, cue: "Berlutut kaki kanan di belakang (bisa di bantal), angkat lengan kanan ke atas." },
+      { title: "7. Rear-Foot Elevated Hip Stretch (Kiri)", sec: 30, cue: "Ganti sisi: kaki kiri di belakang, dorong pinggul pelan ke depan." },
+      { title: "8. Half-Kneeling Adductor Dip (Kanan)", sec: 30, cue: "Berlutut satu kaki, luruskan kaki kanan ke samping, geser pinggul perlahan." },
+      { title: "8. Half-Kneeling Adductor Dip (Kiri)", sec: 30, cue: "Ganti sisi: luruskan kaki kiri ke samping, rasakan regangan paha dalam." },
+      { title: "9. Runner's Lunge / Groiner (Kanan)", sec: 30, cue: "Langkah besar kaki kanan ke depan, kedua tangan di lantai sisi dalam kaki." },
+      { title: "9. Runner's Lunge / Groiner (Kiri)", sec: 30, cue: "Ganti sisi: langkah besar kaki kiri ke depan, turunkan pinggul perlahan." },
+      { title: "10. Squat to Stand", sec: 30, cue: "Pegang ujung jari kaki, naikkan pinggul luruskan lutut, lalu jongkok kembali." },
+      { title: "11. Cossack Squat (Kiri & Kanan)", sec: 60, cue: "Buka kaki lebar, geser berat badan bergantian ke lutut kiri dan kanan." },
+      { title: "12. Deep Squat Hold", sec: 30, cue: "Jongkok penuh, tumit menapak, dorong lutut keluar dengan siku, dada tegak." }
+    ];
+
+    // =========================================================================
+    // 2. APP STATE & FIREBASE SETUP
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'saitama-project-2yr';
+
+    const state = {
+      activeTab: 'hari-ini',
+      selectedDate: getTodayDateStr(),
+      settings: {
+        startDate: DEFAULT_START_DATE,
+        shoePair: 1,
+        shoeOffsetKm: 0,
+        webhookUrl: ''
+      },
+      days: {} // Map of "YYYY-MM-DD" -> day record object
+    };
+
+    // Helper: Local Date String YYYY-MM-DD
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(dateStr, delta) {
+      const dt = parseDate(dateStr);
+      dt.setDate(dt.getDate() + delta);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function diffDays(startStr, targetStr) {
+      const a = parseDate(startStr);
+      const b = parseDate(targetStr);
+      return Math.round((b - a) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatIndoDate(dateStr) {
+      const dt = parseDate(dateStr);
+      return dt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function formatShortDate(dateStr) {
+      const dt = parseDate(dateStr);
+      return dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function getPhaseForDate(dateStr) {
+      for (const p of PHASES) {
+        if (dateStr >= p.start && dateStr <= p.end) return p;
+      }
+      if (dateStr < PHASES[0].start) return PHASES[0];
+      return PHASES[PHASES.length - 1];
+    }
+
+    function getRotationForDate(dateStr) {
+      const dow = parseDate(dateStr).getDay();
+      return WEEKLY_ROTATION[dow];
+    }
+
+    function getDayRecord(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = {
+          date: dateStr,
+          recoveryMode: false,
+          water1: false,
+          water2: false,
+          pushup: 0,
+          situp: 0,
+          squat: 0,
+          runKm: 0,
+          plankSets: [false, false, false],
+          calisthenicsDone: false,
+          routine: {},
+          eval: {
+            sleepTime: "21:15",
+            wakeTime: "04:00",
+            energy: 4,
+            joints: ["Aman/Segar"],
+            protein: "",
+            notes: "",
+            saved: false
+          }
+        };
+      }
+      return state.days[dateStr];
+    }
+
+    function calcDayCompletion(dateStr) {
+      const rec = getDayRecord(dateStr);
+      if (rec.recoveryMode) return 100;
+      const phase = getPhaseForDate(dateStr);
+      const rot = getRotationForDate(dateStr);
+
+      const pPct = Math.min(1, rec.pushup / phase.reps);
+      const sPct = Math.min(1, rec.situp / phase.reps);
+      const qPct = Math.min(1, rec.squat / phase.reps);
+      const rPct = Math.min(1, (Number(rec.runKm) || 0) / phase.runKm);
+      const plankDone = rec.plankSets.slice(0, rot.plankSets).filter(Boolean).length;
+      const plPct = plankDone / rot.plankSets;
+      const caliPct = rec.calisthenicsDone ? 1 : 0;
+
+      const avg = (pPct + sPct + qPct + rPct + plPct + caliPct) / 6;
+      return Math.round(avg * 100);
+    }
+
+    // =========================================================================
+    // 3. FIREBASE INITIALIZATION & SYNC
+    // =========================================================================
+    async function initFirebase() {
+      const statusEl = document.getElementById('headerSyncStatus');
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          statusEl.textContent = "Mode Lokal (Sesi Aktif)";
+          renderAll();
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // RULE 3: Auth BEFORE Queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        statusEl.textContent = "Tersinkronisasi Cloud ✓";
+        subscribeFirestore();
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        statusEl.textContent = "Mode Lokal (Offline)";
+        renderAll();
+      }
+    }
+
+    function subscribeFirestore() {
+      if (!db || !currentUser) return;
+      const uid = currentUser.uid;
+
+      // Listen to Settings (RULE 1: Strict Path)
+      const settingsRef = doc(db, 'artifacts', appId, 'users', uid, 'settings', 'main');
+      onSnapshot(settingsRef, (snap) => {
+        if (snap.exists()) {
+          state.settings = { ...state.settings, ...snap.data() };
+          document.getElementById('inputStartDate').value = state.settings.startDate || DEFAULT_START_DATE;
+          document.getElementById('inputWebhookUrl').value = state.settings.webhookUrl || '';
+          renderAll();
+        }
+      }, (err) => console.error("Settings snapshot error:", err));
+
+      // Listen to Days Collection (RULE 1 & RULE 2: Simple collection query)
+      const daysCol = collection(db, 'artifacts', appId, 'users', uid, 'days');
+      onSnapshot(daysCol, (snapshot) => {
+        snapshot.forEach((docSnap) => {
+          state.days[docSnap.id] = { ...getDayRecord(docSnap.id), ...docSnap.data() };
+        });
+        renderAll();
+      }, (err) => console.error("Days snapshot error:", err));
+    }
+
+    async function saveDayToCloud(dateStr) {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'days', dateStr);
+        await setDoc(ref, state.days[dateStr], { merge: true });
+      } catch (err) {
+        console.error("Save day error:", err);
+      }
+    }
+
+    async function saveSettingsToCloud() {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'main');
+        await setDoc(ref, state.settings, { merge: true });
+      } catch (err) {
+        console.error("Save settings error:", err);
+      }
+    }
+
+    // =========================================================================
+    // 4. UI TOAST & CLIPBOARD HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast("Berhasil disalin ke clipboard! 📋");
+      } catch (e) {
+        showToast("Gagal menyalin teks.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 5. WEB AUDIO API (GENTLE BEEP FOR TIMERS)
+    // =========================================================================
+    let isMuted = false;
+    let audioCtx = null;
+
+    function playTone(freq = 660, duration = 0.14, type = 'sine') {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors if browser blocks autoplay
+      }
+    }
+
+    function playChime() {
+      playTone(587.33, 0.15);
+      setTimeout(() => playTone(880, 0.25), 160);
+    }
+
+    // =========================================================================
+    // 6. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderTodayTab();
+      renderEvaluasiTab();
+      renderProgresTab();
+    }
+
+    function renderTodayTab() {
+      const dateStr = state.selectedDate;
+      const rec = getDayRecord(dateStr);
+      const phase = getPhaseForDate(dateStr);
+      const rot = getRotationForDate(dateStr);
+      const dayNum = diffDays(state.settings.startDate, dateStr) + 1;
+
+      // Header Date & Badges
+      document.getElementById('displayDateText').textContent = formatIndoDate(dateStr);
+      document.getElementById('displayDayNumber').textContent = dayNum > 0
+        ? `Hari ke-${dayNum} / ${TOTAL_PROGRAM_DAYS}`
+        : `H-${Math.abs(dayNum) + 1} Menuju Mulai`;
+
+      const btnJump = document.getElementById('btnJumpToday');
+      if (dateStr !== getTodayDateStr()) btnJump.classList.remove('hidden');
+      else btnJump.classList.add('hidden');
+
+      document.getElementById('badgeFase').textContent = `Fase ${phase.id}`;
+      document.getElementById('badgeTempo').textContent = rot.tempo;
+
+      const activePlankSec = rot.plankCustomSec || phase.plankSec;
+      document.getElementById('phaseSummaryText').textContent =
+        `Target: ${phase.reps} rep (${phase.split.join('/')}) • Lari ${phase.runKm} km • Plank ${rot.plankSets}×${activePlankSec} dtk`;
+
+      // Progress Ring
+      const pct = calcDayCompletion(dateStr);
+      const ring = document.getElementById('dailyProgressRing');
+      const circumference = 2 * Math.PI * 23;
+      ring.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+      document.getElementById('dailyProgressPct').textContent = `${pct}%`;
+
+      // Recovery Toggle
+      const recBtn = document.getElementById('btnToggleRecovery');
+      const recKnob = document.getElementById('recoveryToggleKnob');
+      const recBanner = document.getElementById('recoveryBanner');
+      if (rec.recoveryMode) {
+        recBtn.classList.replace('bg-slate-300', 'bg-sky-500');
+        recBtn.classList.replace('dark:bg-slate-700', 'bg-sky-500');
+        recKnob.classList.replace('translate-x-1', 'translate-x-6');
+        recBanner.classList.remove('hidden');
+      } else {
+        recBtn.classList.remove('bg-sky-500');
+        recBtn.classList.add('bg-slate-300', 'dark:bg-slate-700');
+        recKnob.classList.replace('translate-x-6', 'translate-x-1');
+        recBanner.classList.add('hidden');
+      }
+
+      // Hydration
+      const waterMl = (rec.water1 ? 275 : 0) + (rec.water2 ? 225 : 0);
+      document.getElementById('hydrationStatusText').textContent = `${waterMl} / 500 ml`;
+      updateWaterBtn('btnWater1', 'water1Check', rec.water1);
+      updateWaterBtn('btnWater2', 'water2Check', rec.water2);
+
+      // Reps
+      updateRepUI('Pushup', rec.pushup, phase.reps);
+      updateRepUI('Situp', rec.situp, phase.reps);
+      updateRepUI('Squat', rec.squat, phase.reps);
+
+      // Jogging
+      document.getElementById('runTempoHint').textContent = rot.tempo;
+      const runInput = document.getElementById('inputRunKm');
+      if (document.activeElement !== runInput) {
+        runInput.value = rec.runKm ? rec.runKm : '';
+      }
+      document.getElementById('btnRunComplete').textContent = `Tuntas ${phase.runKm} km`;
+      const runPct = Math.min(100, Math.round(((Number(rec.runKm) || 0) / phase.runKm) * 100));
+      document.getElementById('barRun').style.width = `${runPct}%`;
+
+      // Plank Sets
+      document.getElementById('plankTypeTitle').textContent = rot.plankName;
+      document.getElementById('plankTargetSub').textContent = `Target: ${rot.plankSets} set × ${activePlankSec} detik`;
+      const plankContainer = document.getElementById('plankSetsContainer');
+      plankContainer.className = `grid gap-2 ${rot.plankSets === 2 ? 'grid-cols-2' : 'grid-cols-3'}`;
+      plankContainer.innerHTML = '';
+      for (let i = 0; i < rot.plankSets; i++) {
+        const done = !!rec.plankSets[i];
+        const btn = document.createElement('button');
+        btn.className = `py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
+          done
+            ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+        }`;
+        btn.textContent = done ? `✓ Set ${i + 1}` : `Set ${i + 1}`;
+        btn.addEventListener('click', () => {
+          rec.plankSets[i] = !rec.plankSets[i];
+          saveDayToCloud(dateStr);
+          renderAll();
+        });
+        plankContainer.appendChild(btn);
+      }
+
+      // Kalistenik Tambahan
+      document.getElementById('calisthenicsTitle').textContent = rot.cali;
+      document.getElementById('calisthenicsSub').textContent = rot.day === 'Minggu' ? 'Durasi 15 menit' : phase.caliSets;
+      const caliBtn = document.getElementById('btnToggleCalisthenics');
+      if (rec.calisthenicsDone) {
+        caliBtn.textContent = '✓ Selesai';
+        caliBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white border border-emerald-500 transition active:scale-95 shrink-0';
+      } else {
+        caliBtn.textContent = 'Tandai Selesai';
+        caliBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition active:scale-95 shrink-0';
+      }
+
+      // Daily Routine Checklist
+      const routineBox = document.getElementById('routineListContainer');
+      routineBox.innerHTML = '';
+      let doneRoutineCount = 0;
+      ROUTINE_ITEMS.forEach(item => {
+        const checked = !!rec.routine[item.id];
+        if (checked) doneRoutineCount++;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = `rounded-xl border p-2.5 transition ${
+          checked
+            ? 'bg-emerald-500/10 border-emerald-500/30'
+            : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/60'
+        }`;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-2.5';
+
+        const chk = document.createElement('button');
+        chk.className = `mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 text-[11px] font-bold transition ${
+          checked
+            ? 'bg-emerald-500 border-emerald-500 text-white'
+            : 'border-slate-300 dark:border-slate-600 text-transparent'
+        }`;
+        chk.textContent = '✓';
+        chk.addEventListener('click', () => {
+          rec.routine[item.id] = !rec.routine[item.id];
+          saveDayToCloud(dateStr);
+          renderAll();
+        });
+
+        const textCol = document.createElement('div');
+        textCol.className = 'flex-1 cursor-pointer';
+        textCol.innerHTML = `<span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 mr-1.5">${item.time}</span><span class="text-xs ${checked ? 'line-through text-slate-400' : 'font-medium'}">${item.label}</span>`;
+        textCol.addEventListener('click', () => chk.click());
+
+        row.appendChild(chk);
+        row.appendChild(textCol);
+
+        if (item.action === 'openMobTimer') {
+          const shortcut = document.createElement('button');
+          shortcut.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0';
+          shortcut.textContent = '▶ Timer';
+          shortcut.addEventListener('click', () => {
+            switchTab('timer');
+            switchTimerMode('mobilitas');
+          });
+          row.appendChild(shortcut);
+        }
+
+        wrapper.appendChild(row);
+
+        if (item.hasBreakfastTips) {
+          const det = document.createElement('details');
+          det.className = 'mt-1.5 pl-7 text-[11px] text-slate-500 dark:text-slate-400';
+          det.innerHTML = `
+            <summary class="cursor-pointer font-semibold text-amber-600 dark:text-amber-400">Ide Sarapan Cepat Tinggi Protein</summary>
+            <ul class="list-disc pl-4 mt-1 space-y-0.5">
+              <li>3 telur rebus/orak-arik + 2 tempe + pisang/oatmeal</li>
+              <li>Ikan panggang / dada ayam + 1–2 telur + nasi ½ kepal</li>
+              <li>Omelette 3 telur isi bayam + roti gandum / ubi rebus</li>
+            </ul>
+          `;
+          wrapper.appendChild(det);
+        }
+
+        routineBox.appendChild(wrapper);
+      });
+      document.getElementById('routineCountBadge').textContent = `${doneRoutineCount}/${ROUTINE_ITEMS.length}`;
+    }
+
+    function updateWaterBtn(btnId, checkId, isDone) {
+      const btn = document.getElementById(btnId);
+      const chk = document.getElementById(checkId);
+      if (isDone) {
+        btn.className = 'p-3 rounded-xl border text-left transition active:scale-95 flex items-center justify-between bg-sky-500/15 border-sky-500/40 text-sky-700 dark:text-sky-300';
+        chk.className = 'w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px] font-bold';
+        chk.textContent = '✓';
+      } else {
+        btn.className = 'p-3 rounded-xl border text-left transition active:scale-95 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700';
+        chk.className = 'w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-[10px]';
+        chk.textContent = '';
+      }
+    }
+
+    function updateRepUI(name, val, target) {
+      document.getElementById(`val${name}`).textContent = val;
+      document.getElementById(`tgt${name}`).textContent = target;
+      const pct = Math.min(100, Math.round((val / target) * 100));
+      document.getElementById(`bar${name}`).style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 7. EVALUASI TAB & REPORT GENERATOR
+    // =========================================================================
+    function buildTodayReport(dateStr) {
+      const rec = getDayRecord(dateStr);
+      const phase = getPhaseForDate(dateStr);
+      const rot = getRotationForDate(dateStr);
+      const dayNum = diffDays(state.settings.startDate, dateStr) + 1;
+      const routineDone = Object.values(rec.routine || {}).filter(Boolean).length;
+      const plankDone = rec.plankSets.slice(0, rot.plankSets).filter(Boolean).length;
+      const ev = rec.eval;
+
+      return [
+        `📊 LAPORAN SAITAMA PROJECT — Hari ke-${dayNum} (${formatShortDate(dateStr)})`,
+        `Fase: ${phase.name} | Tempo: ${rot.tempo}${rec.recoveryMode ? ' | 🩹 MODE PEMULIHAN' : ''}`,
+        `• Push-up: ${rec.pushup}/${phase.reps} | Sit-up: ${rec.situp}/${phase.reps} | Squat: ${rec.squat}/${phase.reps}`,
+        `• Jogging: ${rec.runKm || 0}/${phase.runKm} km`,
+        `• Plank (${rot.plankName}): ${plankDone}/${rot.plankSets} set`,
+        `• Kalistenik (${rot.cali}): ${rec.calisthenicsDone ? 'Selesai' : 'Belum'}`,
+        `• Rutinitas Pagi–Malam: ${routineDone}/${ROUTINE_ITEMS.length} | Hidrasi: ${(rec.water1 ? 275 : 0) + (rec.water2 ? 225 : 0)} ml`,
+        `• Tidur: ${ev.sleepTime || '-'} → Bangun: ${ev.wakeTime || '-'} | Energi: ${ev.energy}/5`,
+        `• Sendi/Otot: ${(ev.joints && ev.joints.length) ? ev.joints.join(', ') : '-'}`,
+        `• Protein/Sarapan: ${ev.protein || '-'}`,
+        `• Evaluasi & Kendala: ${ev.notes || '-'}`
+      ].join('\n');
+    }
+
+    function build7DayReport() {
+      const lines = [`📈 RINGKASAN 7 HARI TERAKHIR (s.d. ${formatShortDate(state.selectedDate)})`];
+      let sumKm = 0, sumReps = 0, doneDays = 0;
+      for (let i = 6; i >= 0; i--) {
+        const d = addDays(state.selectedDate, -i);
+        const rec = getDayRecord(d);
+        const pct = calcDayCompletion(d);
+        const reps = (rec.pushup || 0) + (rec.situp || 0) + (rec.squat || 0);
+        const km = Number(rec.runKm) || 0;
+        sumKm += km;
+        sumReps += reps;
+        if (pct >= 80 || rec.recoveryMode) doneDays++;
+        const status = rec.recoveryMode ? 'Pemulihan' : `${pct}%`;
+        lines.push(`• ${formatShortDate(d)}: ${status} | Lari ${km} km | ${reps} rep | Tidur ${rec.eval.sleepTime || '-'}`);
+      }
+      lines.push(`Total 7 Hari: ${doneDays}/7 hari tuntas • ${sumKm.toFixed(1)} km lari • ${sumReps} repetisi.`);
+      return lines.join('\n');
+    }
+
+    function renderEvaluasiTab() {
+      const dateStr = state.selectedDate;
+      const rec = getDayRecord(dateStr);
+      const ev = rec.eval;
+
+      document.getElementById('evalDateLabel').textContent = formatShortDate(dateStr);
+      document.getElementById('geminiReportPreview').textContent = buildTodayReport(dateStr);
+
+      document.getElementById('evalSleepTime').value = ev.sleepTime || '21:15';
+      document.getElementById('evalWakeTime').value = ev.wakeTime || '04:00';
+      updateSleepBadge(ev.sleepTime || '21:15');
+
+      // Energy buttons
+      document.querySelectorAll('.energy-btn').forEach(btn => {
+        const val = Number(btn.dataset.energy);
+        if (val === ev.energy) {
+          btn.className = 'energy-btn py-2 rounded-xl border text-center text-xs font-bold transition bg-emerald-500/20 border-emerald-500 text-emerald-600 dark:text-emerald-400';
+        } else {
+          btn.className = 'energy-btn py-2 rounded-xl border text-center text-xs font-bold transition bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500';
+        }
+      });
+
+      // Joint chips
+      const jointBox = document.getElementById('jointChipsContainer');
+      jointBox.innerHTML = '';
+      JOINT_OPTIONS.forEach(opt => {
+        const active = (ev.joints || []).includes(opt);
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `px-3 py-1.5 rounded-full text-[11px] font-bold border transition ${
+          active
+            ? 'bg-amber-500/20 border-amber-500 text-amber-600 dark:text-amber-400'
+            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
+        }`;
+        chip.textContent = opt;
+        chip.addEventListener('click', () => {
+          if (!ev.joints) ev.joints = [];
+          if (ev.joints.includes(opt)) {
+            ev.joints = ev.joints.filter(x => x !== opt);
+          } else {
+            ev.joints.push(opt);
+          }
+          renderEvaluasiTab();
+        });
+        jointBox.appendChild(chip);
+      });
+
+      document.getElementById('evalProtein').value = ev.protein || '';
+      document.getElementById('evalNotes').value = ev.notes || '';
+
+      // History list
+      const histBox = document.getElementById('evalHistoryList');
+      const savedDays = Object.values(state.days)
+        .filter(d => d.eval && (d.eval.saved || d.eval.notes || d.eval.protein))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      if (savedDays.length === 0) {
+        histBox.innerHTML = '<p class="text-xs text-slate-400 italic">Belum ada evaluasi tersimpan.</p>';
+      } else {
+        histBox.innerHTML = '';
+        savedDays.slice(0, 14).forEach(d => {
+          const det = document.createElement('details');
+          det.className = 'rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 p-2.5 text-xs';
+          det.innerHTML = `
+            <summary class="cursor-pointer font-bold flex items-center justify-between">
+              <span>${formatShortDate(d.date)}</span>
+              <span class="text-[11px] text-emerald-500">Energi ${d.eval.energy || '-'}/5</span>
+            </summary>
+            <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+              <div><strong>Tidur:</strong> ${d.eval.sleepTime || '-'} → ${d.eval.wakeTime || '-'}</div>
+              <div><strong>Sendi:</strong> ${(d.eval.joints || []).join(', ') || '-'}</div>
+              <div><strong>Protein:</strong> ${d.eval.protein || '-'}</div>
+              <div><strong>Catatan:</strong> ${d.eval.notes || '-'}</div>
+            </div>
+          `;
+          histBox.appendChild(det);
+        });
+      }
+    }
+
+    function updateSleepBadge(timeStr) {
+      const badge = document.getElementById('sleepBadge');
+      if (!timeStr) return;
+      const [hh, mm] = timeStr.split(':').map(Number);
+      // On track if between 19:00 and 21:30
+      const mins = hh * 60 + mm;
+      const isOnTrack = mins >= 19 * 60 && mins <= 21 * 60 + 30;
+      if (isOnTrack) {
+        badge.textContent = "On Track ≤21.30";
+        badge.className = "mt-1 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500";
+      } else {
+        badge.textContent = "Telat (>21.30)";
+        badge.className = "mt-1 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500";
+      }
+    }
+
+    // =========================================================================
+    // 8. PROGRES TAB (KPIs, STREAK, SHOE MILEAGE, CALENDAR, ROADMAP)
+    // =========================================================================
+    function renderProgresTab() {
+      const allDays = Object.values(state.days);
+      let totalKm = 0;
+      let totalReps = 0;
+      let daysDone = 0;
+
+      allDays.forEach(d => {
+        totalKm += Number(d.runKm) || 0;
+        totalReps += (d.pushup || 0) + (d.situp || 0) + (d.squat || 0);
+        if (calcDayCompletion(d.date) >= 80 || d.recoveryMode) daysDone++;
+      });
+
+      // Compute active streak up to today
+      let streak = 0;
+      let cursor = getTodayDateStr();
+      while (true) {
+        const rec = state.days[cursor];
+        if (rec && (calcDayCompletion(cursor) >= 80 || rec.recoveryMode)) {
+          streak++;
+          cursor = addDays(cursor, -1);
+        } else {
+          // If today isn't finished yet, check if yesterday had a streak
+          if (cursor === getTodayDateStr() && streak === 0) {
+            cursor = addDays(cursor, -1);
+            const yRec = state.days[cursor];
+            if (yRec && (calcDayCompletion(cursor) >= 80 || yRec.recoveryMode)) {
+              continue;
+            }
+          }
+          break;
+        }
+      }
+
+      document.getElementById('kpiStreak').textContent = streak;
+      document.getElementById('kpiDaysDone').textContent = daysDone;
+      document.getElementById('kpiTotalKm').textContent = totalKm.toFixed(1);
+      document.getElementById('kpiTotalReps').textContent = totalReps.toLocaleString('id-ID');
+
+      // Shoe Mileage
+      const shoeKm = Math.max(0, totalKm - (state.settings.shoeOffsetKm || 0));
+      const shoePct = Math.min(100, Math.round((shoeKm / SHOE_LIMIT_KM) * 100));
+      document.getElementById('shoePairNum').textContent = state.settings.shoePair || 1;
+      document.getElementById('shoeKmText').textContent = `${shoeKm.toFixed(1)} / ${SHOE_LIMIT_KM} km`;
+      document.getElementById('shoePctText').textContent = `${shoePct}%`;
+      const shoeBar = document.getElementById('shoeProgressBar');
+      shoeBar.style.width = `${shoePct}%`;
+      shoeBar.className = `h-full rounded-full transition-all duration-300 ${shoePct >= 85 ? 'bg-amber-500' : 'bg-emerald-500'}`;
+
+      // 28-Day Visual Calendar Grid
+      const calGrid = document.getElementById('calendarGrid');
+      calGrid.innerHTML = '';
+      const todayStr = getTodayDateStr();
+      for (let i = 27; i >= 0; i--) {
+        const dStr = addDays(todayStr, -i);
+        const rec = state.days[dStr];
+        const pct = rec ? calcDayCompletion(dStr) : 0;
+        const dayOfMonth = parseDate(dStr).getDate();
+
+        let colorClass = 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+        if (rec && rec.recoveryMode) {
+          colorClass = 'bg-sky-500 text-white';
+        } else if (pct >= 80) {
+          colorClass = 'bg-emerald-500 text-white';
+        } else if (pct > 0) {
+          colorClass = 'bg-amber-500 text-slate-950';
+        }
+
+        const cell = document.createElement('button');
+        cell.className = `h-9 rounded-lg text-xs font-bold flex items-center justify-center transition active:scale-90 ${colorClass} ${
+          dStr === state.selectedDate ? 'ring-2 ring-white dark:ring-emerald-300' : ''
+        }`;
+        cell.textContent = dayOfMonth;
+        cell.title = formatShortDate(dStr);
+        cell.addEventListener('click', () => {
+          state.selectedDate = dStr;
+          switchTab('hari-ini');
+          renderAll();
+        });
+        calGrid.appendChild(cell);
+      }
+
+      // 5-Phase Roadmap
+      const activePhase = getPhaseForDate(state.selectedDate);
+      const remDays = Math.max(0, diffDays(getTodayDateStr(), PROGRAM_END_DATE));
+      document.getElementById('daysRemainingBadge').textContent = `Sisa ${remDays} hari`;
+
+      const roadBox = document.getElementById('roadmapList');
+      roadBox.innerHTML = '';
+      PHASES.forEach(p => {
+        const isCurrent = p.id === activePhase.id;
+        const div = document.createElement('div');
+        div.className = `p-3 rounded-xl border text-xs transition ${
+          isCurrent
+            ? 'bg-emerald-500/15 border-emerald-500/40'
+            : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/60'
+        }`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between font-bold">
+            <span class="${isCurrent ? 'text-emerald-600 dark:text-emerald-400' : ''}">${p.name}</span>
+            ${isCurrent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500 text-white">Aktif</span>' : ''}
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            ${formatShortDate(p.start)} – ${formatShortDate(p.end)} • Lari ${p.runKm} km • ${p.reps} rep • Plank ${p.plankSec} dtk
+          </div>
+        `;
+        roadBox.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // 9. TIMERS (MODE A: MOBILITAS 10 MENIT & MODE B: PLANK)
+    // =========================================================================
+    let mobIdx = 0;
+    let mobInTransition = false;
+    let mobSecLeft = MOBILITY_STEPS[0].sec;
+    let mobTotalSec = MOBILITY_STEPS[0].sec;
+    let mobInterval = null;
+
+    function renderMobilityUI() {
+      const step = MOBILITY_STEPS[mobIdx];
+      document.getElementById('mobStepCounter').textContent = `Langkah ${mobIdx + 1} / ${MOBILITY_STEPS.length}`;
+      const badge = document.getElementById('mobPhaseBadge');
+      const ring = document.getElementById('mobRing');
+
+      if (mobInTransition) {
+        badge.textContent = "Transisi (5 dtk)";
+        badge.className = "px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-500 font-bold";
+        document.getElementById('mobCurrentTitle').textContent = `Siap-siap: ${step.title}`;
+        document.getElementById('mobCurrentCue').textContent = step.cue;
+        ring.classList.replace('text-emerald-500', 'text-amber-500');
+      } else {
+        badge.textContent = "Gerakan Aktif";
+        badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold";
+        document.getElementById('mobCurrentTitle').textContent = step.title;
+        document.getElementById('mobCurrentCue').textContent = step.cue;
+        ring.classList.replace('text-amber-500', 'text-emerald-500');
+      }
+
+      document.getElementById('mobTimeDisplay').textContent = mobSecLeft;
+      const circ = 2 * Math.PI * 70;
+      const ratio = mobTotalSec > 0 ? (mobTotalSec - mobSecLeft) / mobTotalSec : 0;
+      ring.style.strokeDashoffset = circ * ratio;
+      document.getElementById('btnMobPlayPause').textContent = mobInterval ? 'Jeda' : 'Mulai';
+
+      // Sequence list
+      const list = document.getElementById('mobSequenceList');
+      list.innerHTML = '';
+      MOBILITY_STEPS.forEach((s, i) => {
+        const item = document.createElement('button');
+        item.className = `w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition ${
+          i === mobIdx
+            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/30'
+            : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400'
+        }`;
+        item.innerHTML = `<span class="truncate pr-2">${s.title}</span><span class="shrink-0 text-[11px]">${s.sec} dtk</span>`;
+        item.addEventListener('click', () => {
+          stopMobTimer();
+          mobIdx = i;
+          mobInTransition = false;
+          mobSecLeft = s.sec;
+          mobTotalSec = s.sec;
+          renderMobilityUI();
+        });
+        list.appendChild(item);
+      });
+    }
+
+    function stopMobTimer() {
+      if (mobInterval) {
+        clearInterval(mobInterval);
+        mobInterval = null;
+      }
+    }
+
+    function startMobTimer() {
+      if (mobInterval) return;
+      playTone(660, 0.12);
+      mobInterval = setInterval(() => {
+        mobSecLeft--;
+        if (mobSecLeft <= 3 && mobSecLeft > 0) playTone(520, 0.08);
+        if (mobSecLeft <= 0) {
+          if (mobInTransition) {
+            mobInTransition = false;
+            mobSecLeft = MOBILITY_STEPS[mobIdx].sec;
+            mobTotalSec = mobSecLeft;
+            playTone(780, 0.15);
+          } else {
+            if (mobIdx < MOBILITY_STEPS.length - 1) {
+              mobIdx++;
+              mobInTransition = true;
+              mobSecLeft = 5;
+              mobTotalSec = 5;
+              playTone(440, 0.15);
+            } else {
+              stopMobTimer();
+              playChime();
+              showToast("Mobilitas Pagi 10 Menit Selesai! 🎉");
+              // Auto-check routine r02
+              const rec = getDayRecord(state.selectedDate);
+              rec.routine.r02 = true;
+              saveDayToCloud(state.selectedDate);
+              renderAll();
+            }
+          }
+        }
+        renderMobilityUI();
+      }, 1000);
+      renderMobilityUI();
+    }
+
+    // Mode B: Plank Timer
+    let plankPresetSec = 30;
+    let plankSecLeft = 30;
+    let plankInterval = null;
+
+    function renderPlankTimerUI() {
+      document.getElementById('plankTimeDisplay').textContent = plankSecLeft;
+      const circ = 2 * Math.PI * 70;
+      const ratio = plankPresetSec > 0 ? (plankPresetSec - plankSecLeft) / plankPresetSec : 0;
+      document.getElementById('plankRing').style.strokeDashoffset = circ * ratio;
+      document.getElementById('btnPlankPlayPause').textContent = plankInterval ? 'Jeda' : 'Mulai';
+    }
+
+    function stopPlankTimer() {
+      if (plankInterval) {
+        clearInterval(plankInterval);
+        plankInterval = null;
+      }
+    }
+
+    function startPlankTimer() {
+      if (plankInterval) return;
+      if (plankSecLeft <= 0) plankSecLeft = plankPresetSec;
+      playTone(660, 0.12);
+      plankInterval = setInterval(() => {
+        plankSecLeft--;
+        if (plankSecLeft <= 3 && plankSecLeft > 0) playTone(520, 0.08);
+        if (plankSecLeft <= 0) {
+          stopPlankTimer();
+          playChime();
+          showToast("Waktu Plank Selesai! 💪");
+        }
+        renderPlankTimerUI();
+      }, 1000);
+      renderPlankTimerUI();
+    }
+
+    // =========================================================================
+    // 10. TAB & NAVIGATION HANDLERS
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['hari-ini', 'timer', 'evaluasi', 'progres'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-btn flex flex-col items-center justify-center gap-1 ${
+          active ? 'text-emerald-500 font-bold' : 'text-slate-400 font-medium'
+        }`;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTimerMode(mode) {
+      const isMob = mode === 'mobilitas';
+      document.getElementById('panelTimerMobilitas').classList.toggle('hidden', !isMob);
+      document.getElementById('panelTimerPlank').classList.toggle('hidden', isMob);
+
+      document.getElementById('btnTimerModeMobilitas').className = isMob
+        ? 'py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-[#1E293B] text-emerald-600 dark:text-emerald-400 shadow-sm'
+        : 'py-2.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-400';
+
+      document.getElementById('btnTimerModePlank').className = !isMob
+        ? 'py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-[#1E293B] text-amber-600 dark:text-amber-400 shadow-sm'
+        : 'py-2.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-400';
+    }
+
+    // =========================================================================
+    // 11. EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      // Bottom Nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Theme Toggle
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Date Navigation
+      document.getElementById('btnPrevDay').addEventListener('click', () => {
+        state.selectedDate = addDays(state.selectedDate, -1);
+        renderAll();
+      });
+      document.getElementById('btnNextDay').addEventListener('click', () => {
+        state.selectedDate = addDays(state.selectedDate, 1);
+        renderAll();
+      });
+      document.getElementById('btnJumpToday').addEventListener('click', () => {
+        state.selectedDate = getTodayDateStr();
+        renderAll();
+      });
+
+      // Recovery Mode
+      document.getElementById('btnToggleRecovery').addEventListener('click', () => {
+        const rec = getDayRecord(state.selectedDate);
+        rec.recoveryMode = !rec.recoveryMode;
+        saveDayToCloud(state.selectedDate);
+        renderAll();
+        showToast(rec.recoveryMode ? "Mode Pemulihan diaktifkan 🩹" : "Kembali ke mode normal");
+      });
+
+      // Hydration
+      document.getElementById('btnWater1').addEventListener('click', () => {
+        const rec = getDayRecord(state.selectedDate);
+        rec.water1 = !rec.water1;
+        saveDayToCloud(state.selectedDate);
+        renderAll();
+      });
+      document.getElementById('btnWater2').addEventListener('click', () => {
+        const rec = getDayRecord(state.selectedDate);
+        rec.water2 = !rec.water2;
+        saveDayToCloud(state.selectedDate);
+        renderAll();
+      });
+
+      // Rep Buttons (+5, +10, +Sesi, -1)
+      document.querySelectorAll('.rep-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const field = btn.dataset.rep;
+          const deltaRaw = btn.dataset.delta;
+          const rec = getDayRecord(state.selectedDate);
+          const phase = getPhaseForDate(state.selectedDate);
+          let delta = 0;
+
+          if (deltaRaw === 'session') {
+            // Add next smart session chunk based on current progress
+            const [s1, s2, s3] = phase.split;
+            if (rec[field] < s1) delta = s1 - rec[field];
+            else if (rec[field] < s1 + s2) delta = (s1 + s2) - rec[field];
+            else delta = Math.max(s3, phase.reps - rec[field]);
+            if (delta <= 0) delta = s3;
+          } else {
+            delta = Number(deltaRaw);
+          }
+
+          rec[field] = Math.max(0, (rec[field] || 0) + delta);
+          saveDayToCloud(state.selectedDate);
+          renderAll();
+        });
+      });
+
+      // Jogging Input & Complete Button
+      document.getElementById('inputRunKm').addEventListener('change', (e) => {
+        const rec = getDayRecord(state.selectedDate);
+        rec.runKm = Math.max(0, parseFloat(e.target.value) || 0);
+        saveDayToCloud(state.selectedDate);
+        renderAll();
+      });
+      document.getElementById('btnRunComplete').addEventListener('click', () => {
+        const rec = getDayRecord(state.selectedDate);
+        const phase = getPhaseForDate(state.selectedDate);
+        rec.runKm = phase.runKm;
+        saveDayToCloud(state.selectedDate);
+        renderAll();
+        showToast(`Lari ${phase.runKm} km tercatat tuntas! 🏃‍♂️`);
+      });
+
+      // Kalistenik Tambahan
+      document.getElementById('btnToggleCalisthenics').addEventListener('click', () => {
+        const rec = getDayRecord(state.selectedDate);
+        rec.calisthenicsDone = !rec.calisthenicsDone;
+        saveDayToCloud(state.selectedDate);
+        renderAll();
+      });
+
+      // Jump to Plank Timer
+      document.getElementById('btnJumpPlankTimer').addEventListener('click', () => {
+        const phase = getPhaseForDate(state.selectedDate);
+        const rot = getRotationForDate(state.selectedDate);
+        const sec = rot.plankCustomSec || phase.plankSec;
+        stopPlankTimer();
+        plankPresetSec = sec;
+        plankSecLeft = sec;
+        renderPlankTimerUI();
+        switchTab('timer');
+        switchTimerMode('plank');
+      });
+
+      // Timer Mode Switch
+      document.getElementById('btnTimerModeMobilitas').addEventListener('click', () => switchTimerMode('mobilitas'));
+      document.getElementById('btnTimerModePlank').addEventListener('click', () => switchTimerMode('plank'));
+
+      // Audio Mute
+      document.getElementById('btnToggleMute').addEventListener('click', (e) => {
+        isMuted = !isMuted;
+        e.target.textContent = isMuted ? '🔇 Bisukan' : '🔊 Aktif';
+      });
+
+      // Mobility Timer Controls
+      document.getElementById('btnMobPlayPause').addEventListener('click', () => {
+        if (mobInterval) stopMobTimer();
+        else startMobTimer();
+        renderMobilityUI();
+      });
+      document.getElementById('btnMobPrev').addEventListener('click', () => {
+        stopMobTimer();
+        mobIdx = Math.max(0, mobIdx - 1);
+        mobInTransition = false;
+        mobSecLeft = MOBILITY_STEPS[mobIdx].sec;
+        mobTotalSec = mobSecLeft;
+        renderMobilityUI();
+      });
+      document.getElementById('btnMobNext').addEventListener('click', () => {
+        stopMobTimer();
+        mobIdx = Math.min(MOBILITY_STEPS.length - 1, mobIdx + 1);
+        mobInTransition = false;
+        mobSecLeft = MOBILITY_STEPS[mobIdx].sec;
+        mobTotalSec = mobSecLeft;
+        renderMobilityUI();
+      });
+      document.getElementById('btnMobReset').addEventListener('click', () => {
+        stopMobTimer();
+        mobIdx = 0;
+        mobInTransition = false;
+        mobSecLeft = MOBILITY_STEPS[0].sec;
+        mobTotalSec = mobSecLeft;
+        renderMobilityUI();
+      });
+
+      // Plank Timer Controls
+      document.querySelectorAll('.plank-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopPlankTimer();
+          plankPresetSec = Number(btn.dataset.preset);
+          plankSecLeft = plankPresetSec;
+          document.querySelectorAll('.plank-preset-btn').forEach(b => {
+            b.className = 'plank-preset-btn py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          });
+          btn.className = 'plank-preset-btn py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
+          renderPlankTimerUI();
+        });
+      });
+      document.getElementById('btnPlankPlayPause').addEventListener('click', () => {
+        if (plankInterval) stopPlankTimer();
+        else startPlankTimer();
+        renderPlankTimerUI();
+      });
+      document.getElementById('btnPlankReset').addEventListener('click', () => {
+        stopPlankTimer();
+        plankSecLeft = plankPresetSec;
+        renderPlankTimerUI();
+      });
+      document.getElementById('btnLogPlankSet').addEventListener('click', () => {
+        const rec = getDayRecord(state.selectedDate);
+        const rot = getRotationForDate(state.selectedDate);
+        const nextIdx = rec.plankSets.slice(0, rot.plankSets).findIndex(x => !x);
+        if (nextIdx !== -1) {
+          rec.plankSets[nextIdx] = true;
+          saveDayToCloud(state.selectedDate);
+          renderAll();
+          showToast(`Plank Set ${nextIdx + 1} tercatat selesai! ✅`);
+        } else {
+          showToast("Semua set plank hari ini sudah tuntas! 🔥");
+        }
+      });
+
+      // Evaluasi Form Listeners
+      document.getElementById('evalSleepTime').addEventListener('change', (e) => {
+        updateSleepBadge(e.target.value);
+      });
+      document.querySelectorAll('.energy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = getDayRecord(state.selectedDate);
+          rec.eval.energy = Number(btn.dataset.energy);
+          renderEvaluasiTab();
+        });
+      });
+      document.getElementById('btnSaveEval').addEventListener('click', () => {
+        const rec = getDayRecord(state.selectedDate);
+        rec.eval.sleepTime = document.getElementById('evalSleepTime').value;
+        rec.eval.wakeTime = document.getElementById('evalWakeTime').value;
+        rec.eval.protein = document.getElementById('evalProtein').value.trim();
+        rec.eval.notes = document.getElementById('evalNotes').value.trim();
+        rec.eval.saved = true;
+        saveDayToCloud(state.selectedDate);
+        renderAll();
+        showToast("Evaluasi harian berhasil disimpan! ✅");
+      });
+
+      // Copy Reports
+      document.getElementById('btnCopyTodayReport').addEventListener('click', () => {
+        copyToClipboard(buildTodayReport(state.selectedDate));
+      });
+      document.getElementById('btnCopy7DayReport').addEventListener('click', () => {
+        copyToClipboard(build7DayReport());
+      });
+
+      // CSV Export
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const headers = ['Tanggal', 'Pemulihan', 'PushUp', 'SitUp', 'Squat', 'LariKm', 'PlankSet', 'Kalistenik', 'Tidur', 'Bangun', 'Energi', 'Sendi', 'Protein', 'Catatan'];
+        const rows = Object.values(state.days)
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .map(d => [
+            d.date,
+            d.recoveryMode ? 'Ya' : 'Tidak',
+            d.pushup || 0,
+            d.situp || 0,
+            d.squat || 0,
+            d.runKm || 0,
+            (d.plankSets || []).filter(Boolean).length,
+            d.calisthenicsDone ? 'Selesai' : 'Belum',
+            d.eval?.sleepTime || '',
+            d.eval?.wakeTime || '',
+            d.eval?.energy || '',
+            `"${(d.eval?.joints || []).join('; ')}"`,
+            `"${(d.eval?.protein || '').replace(/"/g, '""')}"`,
+            `"${(d.eval?.notes || '').replace(/"/g, '""')}"`
+          ].join(','));
+
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Saitama_Project_${getTodayDateStr()}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("File CSV berhasil diunduh! 📥");
+      });
+
+      // Webhook Save & Push
+      document.getElementById('btnSaveWebhook').addEventListener('click', () => {
+        state.settings.webhookUrl = document.getElementById('inputWebhookUrl').value.trim();
+        saveSettingsToCloud();
+        showToast("URL Webhook disimpan.");
+      });
+      document.getElementById('btnPushWebhook').addEventListener('click', async () => {
+        const url = state.settings.webhookUrl || document.getElementById('inputWebhookUrl').value.trim();
+        if (!url) {
+          showToast("Masukkan URL Webhook terlebih dahulu.");
+          return;
+        }
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(getDayRecord(state.selectedDate))
+          });
+          showToast("Data hari ini dikirim ke Google Sheets! 🚀");
+        } catch (err) {
+          showToast("Gagal mengirim ke Webhook.");
+        }
+      });
+
+      // Settings Modal
+      const modalSettings = document.getElementById('modalSettings');
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        document.getElementById('inputStartDate').value = state.settings.startDate;
+        modalSettings.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseSettings').addEventListener('click', () => modalSettings.classList.add('hidden'));
+      document.getElementById('btnCancelSettings').addEventListener('click', () => modalSettings.classList.add('hidden'));
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        const newStart = document.getElementById('inputStartDate').value;
+        if (newStart) {
+          state.settings.startDate = newStart;
+          saveSettingsToCloud();
+          renderAll();
+          showToast("Pengaturan disimpan! ✓");
+        }
+        modalSettings.classList.add('hidden');
+      });
+
+      // New Shoe Modal
+      const modalShoe = document.getElementById('modalNewShoe');
+      document.getElementById('btnNewShoe').addEventListener('click', () => modalShoe.classList.remove('hidden'));
+      document.getElementById('btnCancelNewShoe').addEventListener('click', () => modalShoe.classList.add('hidden'));
+      document.getElementById('btnConfirmNewShoe').addEventListener('click', () => {
+        const totalKm = Object.values(state.days).reduce((acc, d) => acc + (Number(d.runKm) || 0), 0);
+        state.settings.shoePair = (state.settings.shoePair || 1) + 1;
+        state.settings.shoeOffsetKm = totalKm;
+        saveSettingsToCloud();
+        renderProgresTab();
+        modalShoe.classList.add('hidden');
+        showToast(`Sepatu lari ke-${state.settings.shoePair} aktif! 👟`);
+      });
+    }
+
+    // =========================================================================
+    // 12. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderMobilityUI();
+      renderPlankTimerUI();
+      renderAll();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
